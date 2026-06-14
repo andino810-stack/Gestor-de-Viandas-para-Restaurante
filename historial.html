@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Historial de Pedidos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Historial 📜</h1>
+    <nav>
+      <a href="index.html">🏠 Volver</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h3>Fechas con envíos</h3>
+      <div id="listaFechas">Cargando...</div>
+    </section>
+
+    <section id="detalle" class="card" style="display:none;">
+      <h3 id="fechaTitulo"></h3>
+      <div id="detalleContenido"></div>
+      <!-- <button id="btnBorrar" class="danger">Borrar este día</button> -->
+    </section>
+  </main>
+
+  <script>
+    // --- Cargar historial desde el servidor ---
+    async function cargarHistorial() {
+      try {
+        const res = await fetch('get_historial.php');
+        return await res.json();
+      } catch (e) {
+        console.error(e);
+        return [];
+      }
+    }
+
+    function formatFechaHora(ts) {
+      const d = new Date(ts);
+      return d.toLocaleString();
+    }
+
+    (async () => {
+      const historial = await cargarHistorial();
+      const cont = document.getElementById('listaFechas');
+      cont.innerHTML = '';
+      if (!historial.length) { cont.innerHTML = '<i>No hay envíos todavía.</i>'; return; }
+
+      // Agrupar por fecha (día)
+      const grupos = {};
+      historial.forEach(item => {
+        const d = new Date(item.timestamp);
+        const key = d.toLocaleDateString();
+        if (!grupos[key]) grupos[key] = [];
+        grupos[key].push(item);
+      });
+
+      for (const day of Object.keys(grupos).sort((a, b) => new Date(b) - new Date(a))) {
+        const div = document.createElement('div');
+        div.className = 'dia';
+        div.innerHTML = `<button class='linkDia'>${day} (${grupos[day].length} envío/s)</button>`;
+        div.querySelector('button').addEventListener('click', () => mostrarDetalle(day, grupos[day]));
+        cont.appendChild(div);
+      }
+
+      window.misGrupos = grupos;
+    })();
+
+    function mostrarDetalle(day, items) {
+      document.getElementById('detalle').style.display = 'block';
+      document.getElementById('fechaTitulo').innerText = day;
+      const c = document.getElementById('detalleContenido');
+      c.innerHTML = '';
+
+      items.forEach(it => {
+        const box = document.createElement('div');
+        box.className = 'pedidoHist';
+        let html = `<div class='hora'>Enviado: ${formatFechaHora(it.timestamp)}</div>`;
+
+        it.pedidos.forEach(p => {
+          // Solo mostramos la guarnición si existe
+          const guarn = p.guarnicion && p.guarnicion !== 'Sin guarnición'
+            ? ` c/ ${p.guarnicion}`
+            : '';
+
+          // Solo mostramos pancitos si hay más de 0
+          const pan = p.pancitos > 0
+            ? ` (${p.pancitos} pancitos)`
+            : '';
+
+          html += `<div>👤 <strong>${p.persona}</strong>: ${p.cantidad} ${p.menu}${guarn}${pan}${p.comentario ? ' - ' + p.comentario : ''}</div>`;
+        });
+
+        html += `<div class='totalessmall'><strong>Totales:</strong><br>`;
+        for (const k in it.resumen) html += `${it.resumen[k]} ${k}<br>`;
+        html += `🥖 Pancitos: ${it.totalPancitos}</div>`;
+
+        box.innerHTML = html;
+        c.appendChild(box);
+      });
+    }
+  </script>
+</body>
+</html>

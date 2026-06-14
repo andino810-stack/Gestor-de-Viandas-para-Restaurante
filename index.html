@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Viandas - Pedidos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Viandas 🍽️</h1>
+    <nav>
+      <a href="historial.html" id="verHistorial">📜 Historial</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card control">
+      <label>Nombre / Lugar:</label>
+      <input id="persona" placeholder="Ej: Silicon, Sirius, Particular, Sapem, Piatti" list="personasList">
+      <datalist id="personasList">
+        <option>Silicon</option>
+        <option>Particular</option>
+        <option>Sirius</option>
+      </datalist>
+
+      <label>Plato principal:</label>
+      <div id="platos" class="grid"></div>
+
+      <label>Guarnición:</label>
+      <div id="guarniciones" class="grid small"></div>
+
+      <div class="row">
+        <div>
+          <label>Cantidad:</label>
+          <input type="number" id="cantidad" min="1" value="1">
+        </div>
+        <div>
+          <label>Pancitos 🥖:</label>
+          <input type="number" id="pancitos" min="0" value="0">
+        </div>
+      </div>
+
+      <label>Comentario (opcional):</label>
+      <input id="comentario" placeholder="Ej: sin sal/poco condimentos/sin guarnicion,etc">
+
+      <div class="actions">
+        <button id="btnAgregar">Agregar a la lista</button>
+        <button id="btnEnviar" class="primary">📤 Enviar todo por WhatsApp</button>
+      </div>
+    </section>
+
+    <section class="card lista">
+      <h3>📋 Lista de pedidos</h3>
+      <div id="pedidos"></div>
+      <div id="totales" class="totales"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

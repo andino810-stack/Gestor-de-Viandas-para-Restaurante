@@ -1,0 +1,62 @@
+[
+    {
+        "timestamp": "2026-06-14T15:20:45.844Z",
+        "pedidos": [
+            {
+                "persona": "Silicon",
+                "menu": "MENÚ DEL DIA",
+                "guarnicion": "",
+                "cantidad": 1,
+                "pancitos": 1,
+                "comentario": "Sin tacc"
+            }
+        ],
+        "resumen": {
+            "MENÚ DEL DIA": 1
+        },
+        "totalPancitos": 1
+    },
+    {
+        "timestamp": "2026-06-14T15:26:58.190Z",
+        "pedidos": [
+            {
+                "persona": "Silicon",
+                "menu": "verduras salteadas",
+                "guarnicion": "Verduras salteado",
+                "cantidad": 1,
+                "pancitos": 0,
+                "comentario": ""
+            },
+            {
+                "persona": "Particular",
+                "menu": "Omelette queso y tomate",
+                "guarnicion": "Arroz amarillo",
+                "cantidad": 1,
+                "pancitos": 0,
+                "comentario": ""
+            },
+            {
+                "persona": "Particular",
+                "menu": "MENÚ DEL DIA",
+                "guarnicion": "",
+                "cantidad": 1,
+                "pancitos": 0,
+                "comentario": ""
+            },
+            {
+                "persona": "Particular",
+                "menu": "MENÚ DEL DIA",
+                "guarnicion": "",
+                "cantidad": 1,
+                "pancitos": 0,
+                "comentario": ""
+            }
+        ],
+        "resumen": {
+            "verduras salteadas c\/ Verduras salteado": 1,
+            "Omelette queso y tomate c\/ Arroz amarillo": 1,
+            "MENÚ DEL DIA": 2
+        },
+        "totalPancitos": 0
+    }
+]
